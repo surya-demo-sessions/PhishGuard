@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "ScanRecord": {
+      "title": "ScanRecord",
+      "description": "A phishing analysis scan record saved under the authenticated user's private scan history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["URL", "MESSAGE", "QR"],
+          "description": "Origin channel of the analyzed input."
+        },
+        "originalInput": {
+          "type": "string",
+          "description": "Original URL or text input provided by the user."
+        },
+        "normalizedUrl": {
+          "type": "string",
+          "description": "Normalized representation of the scanned URL."
+        },
+        "host": {
+          "type": "string",
+          "description": "Extracted hostname or short preview label."
+        },
+        "riskScore": {
+          "type": "integer",
+          "description": "Calculated phishing risk score from 0 to 100."
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Risk classification band."
+        },
+        "mlConfidencePercent": {
+          "type": "integer",
+          "description": "On-device ML classifier confidence percentage from 0 to 100."
+        },
+        "indicatorCount": {
+          "type": "integer",
+          "description": "Number of warning indicators detected."
+        },
+        "summaryLine": {
+          "type": "string",
+          "description": "Short human-readable summary of the primary finding."
+        },
+        "brandSummary": {
+          "type": "string",
+          "description": "Optional summary of brand impersonation analysis."
+        },
+        "reputationStatus": {
+          "type": "string",
+          "description": "Status label returned by the reputation checker."
+        },
+        "scannedAtMillis": {
+          "type": "integer",
+          "description": "Client epoch timestamp in milliseconds when the scan occurred."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on creation and update."
+        }
+      },
+      "required": [
+        "userId",
+        "sourceType",
+        "originalInput",
+        "normalizedUrl",
+        "host",
+        "riskScore",
+        "riskLevel",
+        "mlConfidencePercent",
+        "indicatorCount",
+        "summaryLine",
+        "reputationStatus",
+        "scannedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/scans/{scanId}": {
+      "schema": {
+        "$ref": "#/entities/ScanRecord"
+      },
+      "description": "Private scan history records isolated strictly to each authenticated user."
+    }
+  }
+}

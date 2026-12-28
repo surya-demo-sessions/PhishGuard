@@ -1,0 +1,6 @@
+{
+  "name": "PhishGuard",
+  "description": "Intelligent phishing website detection, message analyzer, QR code inspector, brand impersonation checker, risk analytics, PDF reporting, and cybersecurity awareness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
